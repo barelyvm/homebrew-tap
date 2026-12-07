@@ -3,10 +3,10 @@
 # Spotlight and Launchpad find it, and the app finishes the install when it is
 # first opened. A formula can only write inside Homebrew's own folder.
 cask "barely" do
-  version "2026.12.01-eafde26"
-  sha256 "421650e1f2613190932370276348128040b7065fb80620848795aca8bc79fd1b"
+  version "2026.12.07-e96a82f"
+  sha256 "b3ba1267b4b403b26403393338f7474d0a7a6d16c69adc2b7f90a7ca3f9bee8b"
 
-  url "https://releases.barely.dev/2026.12.01-eafde26/barely-app-2026.12.01-eafde26-darwin-arm64.tar.gz"
+  url "https://releases.barely.dev/2026.12.07-e96a82f/barely-app-2026.12.07-e96a82f-darwin-arm64.tar.gz"
   name "Barely"
   desc "Memory friendly container manager for Docker"
   homepage "https://barely.dev"
@@ -52,10 +52,17 @@ cask "barely" do
   # Homebrew runs this on brew upgrade as well as brew uninstall: the engine
   # stops and barely is unwired, keeping your images, containers and volumes,
   # and on an upgrade the postflight above wires the new version in again.
-  # barely remove records which Docker switches were on, and barely setup
-  # puts them back. Neither touches your shell profile: a DOCKER_HOST line
-  # you turned on stays through an upgrade.
-  uninstall quit:   "dev.barely.desktop",
+  # barely remove records which Docker switches were on, and the containers
+  # running, and barely setup puts them back: the engine starts again as
+  # soon as the agent is loaded, with those containers running whatever
+  # their restart policy. Neither touches your shell profile: a DOCKER_HOST
+  # line you turned on stays through an upgrade.
+  # Barely itself is ended with a signal, which Homebrew sends on brew
+  # uninstall and never on brew upgrade: through an upgrade it stays in the
+  # menu bar, showing the update in progress, and opens the new version
+  # once its engine is back. A quit here would take the icon away for the
+  # whole upgrade, password prompt included.
+  uninstall signal: [["TERM", "dev.barely.desktop"]],
             script: {
               executable: "#{appdir}/Barely.app/Contents/Resources/barely/bin/barely",
               args:       ["remove", "--quiet"],
