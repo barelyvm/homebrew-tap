@@ -3,10 +3,10 @@
 # Spotlight and Launchpad find it, and the app finishes the install when it is
 # first opened. A formula can only write inside Homebrew's own folder.
 cask "barely" do
-  version "2026.12.07-e96a82f"
-  sha256 "b3ba1267b4b403b26403393338f7474d0a7a6d16c69adc2b7f90a7ca3f9bee8b"
+  version "2026.12.08-d9a9788"
+  sha256 "00eefe5095a03b1f3166a452e297cce86371e6d2a7f802aedec2d28a3ea68a8c"
 
-  url "https://releases.barely.dev/2026.12.07-e96a82f/barely-app-2026.12.07-e96a82f-darwin-arm64.tar.gz"
+  url "https://releases.barely.dev/2026.12.08-d9a9788/barely-app-2026.12.08-d9a9788-darwin-arm64.tar.gz"
   name "Barely"
   desc "Memory friendly container manager for Docker"
   homepage "https://barely.dev"
